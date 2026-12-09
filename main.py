@@ -201,8 +201,12 @@ def compress_by_weight(items, capacity):
 
 def solve_case(items, capacity, total_weight, total_value, max_weight):
     """items are usable (weight <= capacity) with positive value."""
-    if not items:
+    if not items or capacity == 0:
         return 0
+    if len(items) == 1:
+        # The sole item is usable (weight <= capacity, positive
+        # value), so taking it is always optimal.
+        return items[0][1]
     if total_weight <= capacity:
         return total_value
     n = len(items)
